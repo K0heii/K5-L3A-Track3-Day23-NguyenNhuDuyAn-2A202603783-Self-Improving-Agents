@@ -1,3 +1,4 @@
+import json
 from dataclasses import dataclass
 
 
@@ -23,7 +24,18 @@ def load_dev_trace(path: str) -> list[dict]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Tác vụ và trace.
     """
-    raise NotImplementedError("TODO T1: load_dev_trace")
+    rows = []
+    with open(path, encoding="utf-8") as stream:
+        for line in stream:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if not isinstance(row, dict):
+                raise ValueError("Mỗi dòng trace phải là object JSON")
+            if row.get("split") != "dev":
+                raise SplitError(f"Dòng trace không thuộc dev: {row.get('task_id')}")
+            rows.append(row)
+    return rows
 
 
 def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
@@ -38,4 +50,25 @@ def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Hàm học viên.
     """
-    raise NotImplementedError("TODO T1: cluster_failures")
+    if min_size < 1:
+        raise ValueError("min_size phải >= 1")
+    groups: dict[str, dict] = {}
+    for row in rows:
+        if row.get("split") != "dev":
+            raise SplitError(f"Dòng trace không thuộc dev: {row.get('task_id')}")
+        if row.get("passed") or not row.get("failed_tags"):
+            continue
+        group = groups.setdefault(f"{row['family']}:{row['failed_tags'][0]}", {"tasks": set(), "evidence": {}})
+        group["tasks"].add(row["task_id"])
+        for event in row.get("events", []):
+            if event.get("type") == "test_result" and event.get("passed") is False:
+                seen = (row["task_id"], event.get("suite"), event.get("attempt"))
+                group["evidence"].setdefault(seen, {"task_id": row["task_id"], "split": "dev", "event": event})
+    clusters = [
+        Cluster(key=key, task_ids=sorted(group["tasks"]),
+                evidence=[group["evidence"][k] for k in sorted(group["evidence"], key=str)])
+        for key, group in groups.items()
+        if len(group["tasks"]) >= min_size and len(group["evidence"]) >= 2
+    ]
+    # Larger clusters first, ties by key, so output is deterministic.
+    return sorted(clusters, key=lambda c: (-len(c.task_ids), c.key))
