@@ -4,7 +4,11 @@ from pathlib import Path
 # Cho sẵn thêm: harness.registry_ops.snapshot(registry_dir, version) kiểm schema
 # state, checksum memory và manifest <version>.sha256.json; harness.contracts có
 # file_hash, tree_hash, write_json, atomic_text; tools.lock có verify.
-from harness.registry_ops import ReleaseBlocked, smoke, smoke_label
+import shutil
+import tempfile
+
+from harness.contracts import atomic_text, file_hash, read_json, tree_hash, write_json
+from harness.registry_ops import ReleaseBlocked, smoke, smoke_label, snapshot
 
 
 def release(version: str, gate_report: Path, lock: Path, approve: bool) -> dict:
@@ -29,7 +33,47 @@ def release(version: str, gate_report: Path, lock: Path, approve: bool) -> dict:
 
     Xem docs/GUIDE.md § CP5, docs/CONTRACTS.md § Registry.
     """
-    raise NotImplementedError("TODO T5: release")
+    if approve is not True:
+        raise ReleaseBlocked("Cần phê duyệt tường minh (--approve)")
+    if version != "v1":
+        raise ReleaseBlocked("Chỉ phát hành v1")
+    lock, gate_report = Path(lock), Path(gate_report)
+    workspace = lock.parent.parent
+    registry = workspace / "versions"
+    try:
+        from tools.lock import verify
+        locked = verify(workspace, lock)
+        report = read_json(gate_report)
+        lock_hash = file_hash(lock)
+    except ReleaseBlocked:
+        raise
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise ReleaseBlocked(f"Lock, PREREG hoặc biên bản gate không hợp lệ: {exc}") from exc
+    if not isinstance(report, dict) or report.get("decision") != "ACCEPT" or report.get("exit_code") != 0:
+        raise ReleaseBlocked("Gate không ACCEPT")
+    if (report.get("lock_hash") != lock_hash or report.get("cand_hash") != locked["cand_hash"]
+            or report.get("prereg_hash") != locked["prereg_hash"]):
+        raise ReleaseBlocked("Biên bản gate không khớp lock")
+    with tempfile.TemporaryDirectory() as folder:
+        staged = Path(folder) / version
+        shutil.copytree(workspace / "candidates" / locked["candidate"], staged,
+                        ignore=shutil.ignore_patterns("__pycache__"))
+        state = read_json(staged / "state.json")
+        state["memory_sha256"] = file_hash(staged / "memory.jsonl")
+        write_json(staged / "state.json", state)
+        result = smoke(staged, workspace)
+        if result.get("passed") != 3 or result.get("total") != 3:
+            raise ReleaseBlocked(f"Smoke {smoke_label(result)} chưa đạt 3/3")
+        target = registry / version
+        snapshot_hash = tree_hash(staged)
+        if target.exists():
+            if target.is_symlink() or tree_hash(target) != snapshot_hash:
+                raise ReleaseBlocked("versions/v1 đã tồn tại và khác ứng viên")
+        else:
+            shutil.copytree(staged, target)
+    write_json(registry / f"{version}.sha256.json", {"snapshot_hash": snapshot_hash})
+    atomic_text(registry / "ACTIVE", f"{version}\n")
+    return {"active": version, "smoke": smoke_label(result), "snapshot_hash": snapshot_hash}
 
 
 def rollback(to: str, registry_dir: Path) -> dict:
@@ -46,4 +90,13 @@ def rollback(to: str, registry_dir: Path) -> dict:
 
     Xem docs/GUIDE.md § CP5, docs/CONTRACTS.md § Registry.
     """
-    raise NotImplementedError("TODO T5: rollback")
+    registry_dir = Path(registry_dir)
+    path, state = snapshot(registry_dir, to)
+    result = smoke(path)
+    if result.get("passed") != 3 or result.get("total") != 3:
+        raise ReleaseBlocked(f"Smoke {smoke_label(result)} chưa đạt 3/3")
+    active = registry_dir / "ACTIVE"
+    if not active.exists() or active.read_text(encoding="utf-8").strip() != to:
+        atomic_text(active, f"{to}\n")
+    return {"active": to, "smoke": smoke_label(result), "state_restored": True,
+            "state_sha256": file_hash(path / "state.json"), "memory_sha256": state["memory_sha256"]}
