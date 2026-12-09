@@ -5,7 +5,7 @@
 | Mục | Ghi nhận |
 |---|---|
 | Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
+| Lý do chọn ngưỡng trước val | Khóa ở CP2, trước khi có ứng viên và trước mọi lượt v1-val. `min_net_gain` = 4: trên 40 cặp, b − c ≥ 4 tương đương +10 pp, đủ lớn để không chỉ là dao động vài bài. `max_broken` = 2: tăng ròng không được che việc làm hỏng nhiều bài v0 vốn đạt. `max_protected_broken` = 0, `max_critical` = 0, `smoke_required` = 3 là mức cố định. `max_token_increase_pct` = 20: chặn kiểu "cải thiện" bằng cách nhồi thêm context. `require_significance` = false, `alpha` = 0,10: với n = 40 McNemar ít lực, nên vẫn báo p và CI 90 % nhưng không dùng p làm ngưỡng chặn. |
 | Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
 
 ## Bảng từ bằng chứng
