@@ -1,0 +1,11 @@
+{
+  "change_type": "edit_prompt",
+  "content": "Repair the reported Python function. Preserve the function name and signature.\nReturn exactly one fenced python block containing the complete replacement function.\nPrefer a small repair which preserves the issue's contract and existing behavior.\nRead the issue, source, and visible example carefully before writing the function.\nReview boundary conditions, value types, and the result order when relevant.\nPagination must return empty past the end. Convert timestamps with timezone to UTC.\nUse Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\nKeep explicit None distinct from a missing key when combining settings.\nCheck that the repair addresses the cause in the report and preserves its other stated expectations.\nChunk: reject empty input and size <= 0; keep the last partial batch. Dedupe: keep first occurrences in input order; do not sort or use set. Moving average: reject window <= 0 or window > len(items).\n",
+  "edited_by_human": false,
+  "hypothesis": "v0 qua test visible nhưng bỏ sót yêu cầu ca biên ghi trong issue dev: chunk không từ chối input rỗng/size <= 0 (dev-chunk-*), dedupe dùng sorted(set()) làm mất thứ tự xuất hiện (dev-dedupe-*), moving average không từ chối window <= 0 hoặc dài hơn input (dev-moving-average-*). Nhắc đúng yêu cầu của từng họ trong prompt sẽ sửa các ca biên này.",
+  "predicted_delta_pp": 20,
+  "predicted_token_change_pct": 13,
+  "target_cluster": "chunk:edge_empty",
+  "target_file": "system_prompt.md",
+  "used_example": false
+}
