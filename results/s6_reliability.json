@@ -1,0 +1,108 @@
+{
+  "alert_weeks": [
+    3,
+    4
+  ],
+  "configs": {
+    "v0": {
+      "conditions": [
+        {
+          "mode": "mock",
+          "model": "qwen/qwen3-coder-30b-a3b-instruct",
+          "n": 40,
+          "passed": 20,
+          "run": 1,
+          "run_id": "s6-v0-0-820d87c1576c4a8692582f4059304c3b",
+          "seed": 2311,
+          "started_note": "2026-12-09T10:44:21Z"
+        },
+        {
+          "mode": "mock",
+          "model": "qwen/qwen3-coder-30b-a3b-instruct",
+          "n": 40,
+          "passed": 20,
+          "run": 2,
+          "run_id": "s6-v0-1-984c669553104b7b8ee483595c77b505",
+          "seed": 2311,
+          "started_note": "2026-12-09T10:44:37Z"
+        },
+        {
+          "mode": "mock",
+          "model": "qwen/qwen3-coder-30b-a3b-instruct",
+          "n": 40,
+          "passed": 20,
+          "run": 3,
+          "run_id": "s6-v0-2-b73dd129adf74b73887c280bb62d74c9",
+          "seed": 2311,
+          "started_note": "2026-12-09T10:44:52Z"
+        }
+      ],
+      "pass_all_k": 0.5,
+      "pass_at_k": 0.5,
+      "unstable_tasks": []
+    },
+    "v1": {
+      "conditions": [
+        {
+          "mode": "mock",
+          "model": "qwen/qwen3-coder-30b-a3b-instruct",
+          "n": 40,
+          "passed": 25,
+          "run": 1,
+          "run_id": "s6-v1-0-3c59af921894469b99ca166ab66f882b",
+          "seed": 2311,
+          "started_note": "2026-12-09T10:45:08Z"
+        },
+        {
+          "mode": "mock",
+          "model": "qwen/qwen3-coder-30b-a3b-instruct",
+          "n": 40,
+          "passed": 25,
+          "run": 2,
+          "run_id": "s6-v1-1-b8bb8fdc072d471590c85eb04fc067d7",
+          "seed": 2311,
+          "started_note": "2026-12-09T10:45:24Z"
+        },
+        {
+          "mode": "mock",
+          "model": "qwen/qwen3-coder-30b-a3b-instruct",
+          "n": 40,
+          "passed": 25,
+          "run": 3,
+          "run_id": "s6-v1-2-b973b41e22df415f8ee97af4f4bce1b2",
+          "seed": 2311,
+          "started_note": "2026-12-09T10:45:39Z"
+        }
+      ],
+      "pass_all_k": 0.625,
+      "pass_at_k": 0.625,
+      "unstable_tasks": []
+    }
+  },
+  "drift_alerts": [
+    {
+      "alert": false,
+      "rate": 0.94,
+      "week": 1
+    },
+    {
+      "alert": false,
+      "rate": 0.91,
+      "week": 2
+    },
+    {
+      "alert": true,
+      "rate": 0.84,
+      "week": 3
+    },
+    {
+      "alert": true,
+      "rate": 0.79,
+      "week": 4
+    }
+  ],
+  "mode": "mock",
+  "note": "Mode mock tất định và có cache .cache/llm, nên ba lượt cho cùng kết quả và pass@3 = pass^3. Muốn thấy chênh lệch phải chạy live, mỗi lượt một workspace mới.",
+  "runs": 3,
+  "split": "val"
+}

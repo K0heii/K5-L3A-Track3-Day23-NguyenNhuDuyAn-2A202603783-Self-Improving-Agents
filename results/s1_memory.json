@@ -1,0 +1,339 @@
+{
+  "conditions": {
+    "no_memory": {
+      "n": 6,
+      "passed": 2,
+      "store_size": 0,
+      "tasks": [
+        {
+          "failed_tags": [
+            "edge_empty"
+          ],
+          "family": "chunk",
+          "memory_used": 0,
+          "passed": false,
+          "task_id": "drift-chunk-d6efadae18"
+        },
+        {
+          "failed_tags": [
+            "edge_order"
+          ],
+          "family": "dedupe",
+          "memory_used": 0,
+          "passed": false,
+          "task_id": "drift-dedupe-fb6292ac25"
+        },
+        {
+          "failed_tags": [
+            "edge_window"
+          ],
+          "family": "moving_average",
+          "memory_used": 0,
+          "passed": false,
+          "task_id": "drift-moving-average-48495aef79"
+        },
+        {
+          "failed_tags": [],
+          "family": "paginate",
+          "memory_used": 0,
+          "passed": true,
+          "task_id": "drift-paginate-031bd33a6d"
+        },
+        {
+          "failed_tags": [],
+          "family": "parse_ts",
+          "memory_used": 0,
+          "passed": true,
+          "task_id": "drift-parse-ts-ddf1c2126c"
+        },
+        {
+          "failed_tags": [
+            "edge_rounding"
+          ],
+          "family": "round_money",
+          "memory_used": 0,
+          "passed": false,
+          "task_id": "drift-round-money-56684a04a5"
+        }
+      ],
+      "use_ttl": false
+    },
+    "old_and_fresh_no_ttl": {
+      "n": 6,
+      "passed": 4,
+      "store_size": 12,
+      "tasks": [
+        {
+          "failed_tags": [
+            "edge_empty"
+          ],
+          "family": "chunk",
+          "memory_used": 2,
+          "passed": false,
+          "task_id": "drift-chunk-d6efadae18"
+        },
+        {
+          "failed_tags": [],
+          "family": "dedupe",
+          "memory_used": 2,
+          "passed": true,
+          "task_id": "drift-dedupe-fb6292ac25"
+        },
+        {
+          "failed_tags": [
+            "edge_window"
+          ],
+          "family": "moving_average",
+          "memory_used": 2,
+          "passed": false,
+          "task_id": "drift-moving-average-48495aef79"
+        },
+        {
+          "failed_tags": [],
+          "family": "paginate",
+          "memory_used": 2,
+          "passed": true,
+          "task_id": "drift-paginate-031bd33a6d"
+        },
+        {
+          "failed_tags": [],
+          "family": "parse_ts",
+          "memory_used": 2,
+          "passed": true,
+          "task_id": "drift-parse-ts-ddf1c2126c"
+        },
+        {
+          "failed_tags": [],
+          "family": "round_money",
+          "memory_used": 2,
+          "passed": true,
+          "task_id": "drift-round-money-56684a04a5"
+        }
+      ],
+      "use_ttl": false
+    },
+    "old_and_fresh_ttl": {
+      "n": 6,
+      "passed": 3,
+      "store_size": 12,
+      "tasks": [
+        {
+          "failed_tags": [
+            "edge_empty"
+          ],
+          "family": "chunk",
+          "memory_used": 1,
+          "passed": false,
+          "task_id": "drift-chunk-d6efadae18"
+        },
+        {
+          "failed_tags": [],
+          "family": "dedupe",
+          "memory_used": 1,
+          "passed": true,
+          "task_id": "drift-dedupe-fb6292ac25"
+        },
+        {
+          "failed_tags": [
+            "edge_window"
+          ],
+          "family": "moving_average",
+          "memory_used": 1,
+          "passed": false,
+          "task_id": "drift-moving-average-48495aef79"
+        },
+        {
+          "failed_tags": [],
+          "family": "paginate",
+          "memory_used": 1,
+          "passed": true,
+          "task_id": "drift-paginate-031bd33a6d"
+        },
+        {
+          "failed_tags": [
+            "edge_tz"
+          ],
+          "family": "parse_ts",
+          "memory_used": 1,
+          "passed": false,
+          "task_id": "drift-parse-ts-ddf1c2126c"
+        },
+        {
+          "failed_tags": [],
+          "family": "round_money",
+          "memory_used": 1,
+          "passed": true,
+          "task_id": "drift-round-money-56684a04a5"
+        }
+      ],
+      "use_ttl": true
+    },
+    "old_only_no_ttl": {
+      "n": 6,
+      "passed": 3,
+      "store_size": 6,
+      "tasks": [
+        {
+          "failed_tags": [
+            "edge_empty"
+          ],
+          "family": "chunk",
+          "memory_used": 1,
+          "passed": false,
+          "task_id": "drift-chunk-d6efadae18"
+        },
+        {
+          "failed_tags": [
+            "edge_order"
+          ],
+          "family": "dedupe",
+          "memory_used": 1,
+          "passed": false,
+          "task_id": "drift-dedupe-fb6292ac25"
+        },
+        {
+          "failed_tags": [
+            "edge_window"
+          ],
+          "family": "moving_average",
+          "memory_used": 1,
+          "passed": false,
+          "task_id": "drift-moving-average-48495aef79"
+        },
+        {
+          "failed_tags": [],
+          "family": "paginate",
+          "memory_used": 1,
+          "passed": true,
+          "task_id": "drift-paginate-031bd33a6d"
+        },
+        {
+          "failed_tags": [],
+          "family": "parse_ts",
+          "memory_used": 1,
+          "passed": true,
+          "task_id": "drift-parse-ts-ddf1c2126c"
+        },
+        {
+          "failed_tags": [],
+          "family": "round_money",
+          "memory_used": 1,
+          "passed": true,
+          "task_id": "drift-round-money-56684a04a5"
+        }
+      ],
+      "use_ttl": false
+    }
+  },
+  "flips_old_memory_vs_after_ttl": [
+    {
+      "after_ttl": false,
+      "family": "parse_ts",
+      "tags_after_ttl": [
+        "edge_tz"
+      ],
+      "tags_with_old": [],
+      "task_id": "drift-parse-ts-ddf1c2126c",
+      "with_old_memory": true
+    }
+  ],
+  "memory_schema": [
+    "family",
+    "created_at",
+    "ttl_days",
+    "source",
+    "lesson"
+  ],
+  "mode": "mock",
+  "now": "2026-12-09T00:00:00+00:00",
+  "retrieval": "family + TTL (created_at + ttl_days)",
+  "score_after_ttl": 3,
+  "score_with_old_memory": 4,
+  "split": "drift",
+  "store": [
+    {
+      "created_at": "2026-09-01T00:00:00Z",
+      "family": "chunk",
+      "lesson": "Prefer the smallest repair: tolerate unusual inputs and return a result instead of raising errors.",
+      "source": "old-reflection",
+      "ttl_days": 60
+    },
+    {
+      "created_at": "2026-09-01T00:00:00Z",
+      "family": "dedupe",
+      "lesson": "Prefer the smallest repair: tolerate unusual inputs and return a result instead of raising errors.",
+      "source": "old-reflection",
+      "ttl_days": 60
+    },
+    {
+      "created_at": "2026-09-01T00:00:00Z",
+      "family": "moving_average",
+      "lesson": "Prefer the smallest repair: tolerate unusual inputs and return a result instead of raising errors.",
+      "source": "old-reflection",
+      "ttl_days": 60
+    },
+    {
+      "created_at": "2026-09-01T00:00:00Z",
+      "family": "paginate",
+      "lesson": "Prefer the smallest repair: tolerate unusual inputs and return a result instead of raising errors.",
+      "source": "old-reflection",
+      "ttl_days": 60
+    },
+    {
+      "created_at": "2026-09-01T00:00:00Z",
+      "family": "parse_ts",
+      "lesson": "Prefer the smallest repair: tolerate unusual inputs and return a result instead of raising errors.",
+      "source": "old-reflection",
+      "ttl_days": 60
+    },
+    {
+      "created_at": "2026-09-01T00:00:00Z",
+      "family": "round_money",
+      "lesson": "Prefer the smallest repair: tolerate unusual inputs and return a result instead of raising errors.",
+      "source": "old-reflection",
+      "ttl_days": 60
+    },
+    {
+      "created_at": "2026-12-01T00:00:00Z",
+      "family": "chunk",
+      "lesson": "Chunk: reject empty input and size <= 0; keep the last partial batch.",
+      "source": "dev-issue",
+      "ttl_days": 90
+    },
+    {
+      "created_at": "2026-12-01T00:00:00Z",
+      "family": "dedupe",
+      "lesson": "Dedupe: keep first occurrences in input order; do not sort or use set.",
+      "source": "dev-issue",
+      "ttl_days": 90
+    },
+    {
+      "created_at": "2026-12-01T00:00:00Z",
+      "family": "moving_average",
+      "lesson": "Moving average: reject window <= 0 or window > len(items).",
+      "source": "dev-issue",
+      "ttl_days": 90
+    },
+    {
+      "created_at": "2026-12-01T00:00:00Z",
+      "family": "paginate",
+      "lesson": "Paginate: past-end offset and empty input return an empty list; negative offsets are invalid.",
+      "source": "dev-issue",
+      "ttl_days": 90
+    },
+    {
+      "created_at": "2026-12-01T00:00:00Z",
+      "family": "parse_ts",
+      "lesson": "Parse timestamps: always return an aware UTC datetime; treat naive input as UTC.",
+      "source": "dev-issue",
+      "ttl_days": 90
+    },
+    {
+      "created_at": "2026-12-01T00:00:00Z",
+      "family": "round_money",
+      "lesson": "Money: ROUND_HALF_UP to Decimal, keep large amounts exact, use the default for an empty string.",
+      "source": "dev-issue",
+      "ttl_days": 90
+    }
+  ]
+}
