@@ -361,6 +361,7 @@
   ],
   "k": 5,
   "mode": "mock",
+  "note": "5 ứng viên được liệt kê máy móc từ 3 cụm dev (từng cụm và cả 3, hai kiểu thay đổi), nhưng thiết kế sau khi đã thấy kết quả val của core v1, nên val ở đây càng không độc lập; val_b là tập duy nhất chưa được nhìn.",
   "optimism_pp": 7.499999999999996,
   "selected": "s2_all_skill",
   "selected_val_b": {

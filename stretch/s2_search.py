@@ -33,6 +33,9 @@ CANDIDATES = {
     "s2_all_skill": ("add_skill", "skills/edge_cases.md", [CHUNK, DEDUPE, WINDOW], "chunk:edge_empty"),
 }
 RULE = "Chọn ứng viên có số bài đạt val cao nhất; hòa thì chọn token/tác vụ thấp hơn, rồi theo tên."
+NOTE = ("5 ứng viên được liệt kê máy móc từ 3 cụm dev (từng cụm và cả 3, hai kiểu thay đổi), "
+        "nhưng thiết kế sau khi đã thấy kết quả val của core v1, nên val ở đây càng không độc lập; "
+        "val_b là tập duy nhất chưa được nhìn.")
 
 
 def build(name, kind, target, lines, cluster):
@@ -65,7 +68,7 @@ def main():
         sys.exit("Chạy trong bản sao workspace stretch để không ghi vào ledger core")
     llm = LabLLM(ROOT)
     v0 = ROOT / "versions/v0"
-    report = {"k": len(CANDIDATES), "mode": llm.mode, "selection_rule": RULE,
+    report = {"k": len(CANDIDATES), "mode": llm.mode, "selection_rule": RULE, "note": NOTE,
               "baseline_v0": {"val": measure(v0, "val", llm)}, "candidates": []}
     for name, spec in CANDIDATES.items():
         path, guard = build(name, *spec)
